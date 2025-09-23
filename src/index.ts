@@ -2,7 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 const port = process.env.PORT || 3000;
 import express, { type Application } from "express";
 import createHttpError from "http-errors";
-import { about, echo, health, index } from "@/routes/index";
+import { about, health, index } from "@/routes/index.route";
 
 var app = express() as Application;
 
@@ -14,7 +14,6 @@ app.use(express.urlencoded({ extended: true }));
 app.get("/", index);
 app.get("/health", health);
 app.get("/about", about);
-app.post("/echo", echo);
 
 // catch 404 and forward to error handler
 app.use(function (_req: Request, res: Response, next: NextFunction) {

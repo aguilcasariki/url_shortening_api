@@ -23,12 +23,3 @@ export const about = (req: Request, res: Response, next: NextFunction) => {
     description: "A simple API for shortening URLs",
   });
 };
-
-/* POST echo - ejemplo de endpoint que recibe datos */
-export const echo = (req: Request, res: Response, next: NextFunction) => {
-  const { message } = req.body;
-  res.json({
-    echo: message || "No message provided",
-    received_at: new Date().toISOString(),
-  });
-};
