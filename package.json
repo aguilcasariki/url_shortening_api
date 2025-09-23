@@ -4,7 +4,7 @@
   "private": true,
   "main": "index.js",
   "scripts": {
-    "dev": "cross-env NODE_ENV=development nodemon -r tsconfig-paths/register --exec ts-node ./src/index.ts --files",
+    "dev": "cross-env NODE_ENV=development ts-node-dev --respawn --transpile-only -r tsconfig-paths/register ./src/index.ts",
     "start": "cross-env NODE_ENV=production node ./build/src/index.js",
     "build": "tsc && tsc-alias",
     "lint": "eslint ./src/**/*.ts --fix",
@@ -12,21 +12,23 @@
     "test": "jest --coverage=true -w=1 --forceExit --detectOpenHandles --watchAll=false --testPathPattern=src/__tests__ --testPathIgnorePatterns=build"
   },
   "dependencies": {
-    "cookie-parser": "~1.4.4",
-    "cross-env": "^10.0.0",
-    "debug": "~2.6.9",
-    "express": "~4.16.1",
-    "http-errors": "~1.6.3"
+    "cookie-parser": "1.4.4",
+    "cross-env": "10.0.0",
+    "debug": "2.6.9",
+    "express": "4.16.1",
+    "http-errors": "2.0.0",
+    "morgan": "1.10.1",
+    "pg": "8.16.3",
+    "ts-node-dev": "2.0.0"
   },
   "devDependencies": {
-    "@types/express": "^5.0.3",
-    "@types/node": "^24.5.2",
-    "eslint": "^9.36.0",
-    "nodemon": "^3.1.10",
-    "prettier": "^3.6.2",
-    "ts-node": "^10.9.2",
-    "tsc-alias": "^1.8.16",
-    "typescript": "^5.9.2",
-    "typescript-transform-paths": "^3.5.5"
+    "@types/express": "5.0.3",
+    "@types/node": "24.5.2",
+    "eslint": "9.36.0",
+    "prettier": "3.6.2",
+    "ts-node": "10.9.2",
+    "tsc-alias": "1.8.16",
+    "typescript": "5.9.2",
+    "typescript-transform-paths": "3.5.5"
   }
 }
