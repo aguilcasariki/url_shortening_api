@@ -1,7 +1,8 @@
+import { DATABASE_URL } from "@/config/constants";
 import { Client } from "pg";
 
 const client = new Client({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: DATABASE_URL,
   ssl: {
     rejectUnauthorized: false,
   },
